@@ -3,232 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hana is AI. This is how I made her · Make Your Own Hana</title>
-<meta name="description" content="Hana (@hana02seoul) is a 100% AI character with 10M views in 30 days. The Hana Blueprint is the method behind her: character, photos, video, growth and money.">
-<meta property="og:title" content="Hana is AI. This is how I made her">
-<meta property="og:description" content="One person, one laptop, never on camera. 10M views in 30 days. The method is in The Hana Blueprint.">
-<meta property="og:image" content="https://makeyourownhana.github.io/assets/hana-og-v2.jpg">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#fff3d6">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<title>Hana 하나 🤍</title>
+<meta name="description" content="just a 162cm girl who likes soft mornings and late nights">
+<meta property="og:title" content="Hana 하나 🤍">
+<meta property="og:description" content="the pics I can't post on IG">
+<meta property="og:image" content="assets/hana-avatar.jpg">
+<meta name="robots" content="noindex">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    color:#fff;background:#1a1416;
+    display:flex;align-items:center;justify-content:center;min-height:100vh;
+    position:relative;overflow-x:hidden;
+  }
+  .bg{position:fixed;inset:0;background:url(assets/hana-bg.jpg) center/cover no-repeat;filter:blur(18px) brightness(.55);transform:scale(1.1);z-index:0}
+  .card{position:relative;z-index:1;width:100%;max-width:380px;padding:40px 24px 32px;text-align:center}
+  .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  h1{font-size:24px;font-weight:600;margin-top:16px;letter-spacing:.3px}
+  .handle{font-size:14px;opacity:.75;margin-top:4px}
+  .bio{font-size:15px;line-height:1.5;margin:18px auto 28px;max-width:300px;opacity:.95}
+  .btn{display:block;width:100%;padding:16px 20px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;margin-bottom:12px;transition:transform .15s ease,opacity .15s ease}
+  .btn:active{transform:scale(.98)}
+  .primary{background:#fff;color:#1a1416}
+  .secondary{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .note{font-size:12px;opacity:.6;margin-top:18px;line-height:1.5}
+</style>
 </head>
 <body>
-<div class="wrap">
-
-  <nav class="nav">
-    <a class="logo" href="#">make your own hana<i>.</i></a>
-    <a class="pill" href="https://payhip.com/b/Blaw1">Get the Blueprint · $19</a>
-  </nav>
-
-  <header class="hero">
-    <div>
-      <h1><span>She</span><span>doesn't</span><span class="ghost">exist.</span></h1>
-      <p class="lede">Hana (@hana02seoul) is <b>100% AI</b>. I made her alone on a laptop and never showed my face. She reached <b>10M views in 30 days</b>. The Hana Blueprint is the method I used, written down step by step.</p>
-      <div class="live" id="live" aria-label="Hana's Instagram numbers">
-        <div class="stat"><span class="up">▲ 30 days</span><b class="num" data-to="10" data-dec="1" data-suf="M">10M</b><i>views</i></div>
-        <div class="stat"><span class="up">▲ 14 days</span><b class="num" data-to="18" data-dec="1" data-suf="K">18K</b><i>followers</i></div>
-        <div class="stat"><span class="up">▲ 1 reel</span><b class="num" data-to="2" data-dec="1" data-suf="M+">2M+</b><i>views on one reel</i></div>
-      </div>
-      <div class="ctas">
-        <a class="btn btn-main" href="https://payhip.com/b/Blaw1">Get the Blueprint · $19</a>
-        <a class="btn btn-line" href="#inside">See what's inside</a>
-      </div>
-    </div>
-
-    <div class="gen" aria-label="A prompt generating a photo of Hana">
-      <div class="gen-prompt">
-        <div class="who"><span>Prompt</span><span>Seedream 5.5</span></div>
-        <span id="typed"></span><span class="caret" id="caret"></span>
-      </div>
-      <div class="gen-frame">
-        <img id="final" src="assets/hana-hero.jpg" alt="AI-generated selfie of Hana on her bed">
-        <canvas id="pix" aria-hidden="true"></canvas>
-        <div class="progress" id="prog"></div>
-        <div class="gen-bar" id="bar"><span id="status"><i class="dot"></i>Waiting for prompt</span><button class="again" id="again" type="button">Generate again</button></div>
-      </div>
-    </div>
-  </header>
-
-  <p class="fine">Results from one account. Most accounts never go viral. Nothing here promises views or income.</p>
-
-  <section class="sec band">
-    <div class="sec-head">
-      <h2>This is for you if</h2>
-      <p>You don't need to be technical. You need a laptop and the patience to follow steps in order.</p>
-    </div>
-    <div class="for">
-      <div><b>You don't want to be on camera</b><span>The character is the face. You stay behind the screen the whole time.</span></div>
-      <div><b>Your AI photos look fake</b><span>Plastic skin, stiff poses, studio light. People spot it in one second and scroll.</span></div>
-      <div><b>Your AI videos look AI</b><span>Floaty movement, wide eyes, a face that changes halfway through the clip.</span></div>
-      <div><b>You have something to promote</b><span>A product, a shop or a brand, and you want content without hiring a model or a film crew.</span></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head">
-      <h2>Same face. Different days.</h2>
-      <p>Every photo below is AI. This is the level the guide teaches you to reach with your own character.</p>
-    </div>
-    <div class="strip">
-      <figure class="shot" style="margin:0"><img src="assets/hana-g1.jpg" alt="AI photo of Hana walking on a sunny street" loading="lazy"><figcaption>walking, tucking her hair, low sun behind her</figcaption></figure>
-      <figure class="shot" style="margin:0"><img src="assets/hana-g2.jpg" alt="AI photo of Hana at a cafe window" loading="lazy"><figcaption>cafe window seat, daylight from the side</figcaption></figure>
-      <figure class="shot" style="margin:0"><img src="assets/hana-g3.jpg" alt="AI photo of Hana walking at night" loading="lazy"><figcaption>night street, only shop light on her</figcaption></figure>
-      <figure class="shot" style="margin:0"><img src="assets/hana-g4.jpg" alt="AI photo of Hana reaching into a kitchen cabinet" loading="lazy"><figcaption>reaching for a mug, small kitchen</figcaption></figure>
-      <figure class="shot" style="margin:0"><img src="assets/hana-wink.jpg" alt="AI selfie of Hana winking" loading="lazy"><figcaption>quick selfie, a wink, messy bedroom</figcaption></figure>
-      <figure class="shot" style="margin:0"><img src="assets/hana-peace.jpg" alt="AI selfie of Hana in late sun, peace sign and a pout" loading="lazy"><figcaption>selfie in late sun, peace sign, a pout</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="vid-wrap">
-      <div class="vid"><video src="assets/hana-room-dance.mp4" poster="assets/hana-room-dance.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AI video of Hana dancing in her room"></video></div>
-      <div class="sec-head" style="margin:0">
-        <h2>She moves too.</h2>
-        <p class="vid-note">Her face, her outfit and the room are all AI. The guide covers video as well as photos: how to get movement that looks filmed on a phone, and how to keep her face the same from the first second to the last.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="ba-wrap">
-      <div class="ba" id="ba" style="--x:50%">
-        <img class="after" src="assets/hana-after.jpg" alt="After: realistic phone-photo version">
-        <img class="before" src="assets/hana-before.jpg" alt="Before: typical AI render">
-        <div class="handle"></div>
-        <span class="tag l">Typical AI</span><span class="tag r">After</span>
-        <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Drag to compare before and after">
-      </div>
-      <div class="sec-head" style="margin:0">
-        <h2>Same girl. One looks posted, one looks generated.</h2>
-        <p>Drag the photo. The difference is light, pose and texture. The guide walks through all three, rule by rule, with the prompts I use.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="about">
-      <img src="assets/hana-peace.jpg" alt="AI selfie of Hana" loading="lazy">
-      <div>
-        <span class="eyebrow">Who made this</span>
-        <div class="sec-head" style="margin-bottom:18px"><h2>I'm the person behind Hana.</h2></div>
-        <p><b>One person. No team, no model, no camera.</b> I design the character, make every photo and video with AI tools, write the captions and post.</p>
-        <p>Hana gained 18K followers in 14 days. Her biggest reels are her dunking in a mini dress and heels. On a reel with 2M views, fewer than 0.1% of people asked if she was AI.</p>
-        <p>I made plenty of mistakes getting there: faces that changed between posts, photos that screamed AI, videos nobody watched. The Blueprint is what was left after I fixed them.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="inside">
-    <div class="sec-head">
-      <span class="eyebrow">What's inside</span>
-      <h2>The whole method, not only the pretty photos.</h2>
-      <p>One PDF, ten chapters. It starts with an empty screen and ends with a posting plan.</p>
-    </div>
-    <div class="inside">
-      <div class="part">
-        <h3><em>01</em> Build the character</h3>
-        <p>Before you make a single post.</p>
-        <ul>
-          <li><b>The tool stack</b>Which tool does which job, and which one to open first. Higgsfield, Seedance, Kling and ChatGPT.</li>
-          <li><b>Designing the character</b>How to lock one face and one figure so she is the same person in every post.</li>
-          <li><b>Plain-English glossary</b>Every AI term used in the guide, explained in one line.</li>
-        </ul>
-      </div>
-      <div class="part">
-        <h3><em>02</em> Photos that pass as real</h3>
-        <p>The part most AI accounts get wrong.</p>
-        <ul>
-          <li><b>All 10 realism rules</b>Light, pose, skin, outfit and background. What gives AI away and how to remove it.</li>
-          <li><b>5 ready-to-use photo prompts</b>Fill in the brackets with your character and your scene.</li>
-        </ul>
-      </div>
-      <div class="part">
-        <h3><em>03</em> Video</h3>
-        <p>From one approved photo to a finished clip.</p>
-        <ul>
-          <li><b>Video prompt template</b>The structure I use, plus the rules for movement that looks natural.</li>
-          <li><b>The viral remake method</b>How to study why a reel blew up, then make your own version from a first frame you generated.</li>
-        </ul>
-      </div>
-      <div class="part">
-        <h3><em>04</em> Getting watched</h3>
-        <p>A good clip still needs someone to stop scrolling.</p>
-        <ul>
-          <li><b>Hooks and captions</b>How Hana's are written and why short ones work.</li>
-          <li><b>Fake-check list</b>What to check on every photo and video before you post it.</li>
-          <li><b>14-day plan</b>What to make and post each day for your first two weeks.</li>
-        </ul>
-      </div>
-      <div class="part wide">
-        <h3><em>05</em> Turning views into money</h3>
-        <p>What a faceless AI character can be used for.</p>
-        <ul>
-          <li><b>The realistic options</b>UGC work, promoting your own product or shop, brand deals and affiliate links, and what each one needs from you.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="midcta">
-      <a class="btn btn-main" href="https://payhip.com/b/Blaw1">Get the Blueprint · $19</a>
-      <span>PDF, emailed to you right after checkout.</span>
-    </div>
-  </section>
-
-  <section class="sec" id="guide">
-    <div class="offer">
-      <img src="assets/hana-blueprint.jpg" alt="The Hana Blueprint cover" loading="lazy">
-      <div>
-        <h2>The Hana Blueprint</h2>
-        <ul>
-          <li>Character design that keeps one face across every post</li>
-          <li>10 realism rules and 5 photo prompts</li>
-          <li>Video prompt template and the viral remake method</li>
-          <li>Hooks, captions and a fake-check list</li>
-          <li>Money options and a 14-day plan</li>
-        </ul>
-        <div class="buy"><span class="price">$19</span><a class="btn btn-main" href="https://payhip.com/b/Blaw1">Get the Blueprint</a></div>
-        <small>One payment, no subscription. PDF sent to your email right after checkout. This guide teaches the method. It does not promise views or income.</small>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec faq">
-    <div class="sec-head"><h2>Before you ask</h2></div>
-    <details><summary>Is Hana a real person?</summary><p>No. Hana is fully AI-generated, and her Instagram is labelled as AI.</p></details>
-    <details><summary>Do I need to show my face?</summary><p>No. That's the point. The character is the face.</p></details>
-    <details><summary>Is this only for making a girl like Hana?</summary><p>No. The same steps work for any character: a man, a mascot, a presenter for your shop or brand. Hana is the example because her numbers are real.</p></details>
-    <details><summary>Does it cover video or only photos?</summary><p>Both. Photos come first because every video starts from an approved photo, then the guide moves on to video prompts and movement.</p></details>
-    <details><summary>Will I get 10M views too?</summary><p>Nobody can promise that. Hana's numbers come from one account, and most accounts never go viral. What you get is the method and the mistakes to avoid.</p></details>
-    <details><summary>What tools do I need?</summary><p>Higgsfield for photos and videos, and ChatGPT for the first face design. Both are paid tools. Check current prices yourself before you buy.</p></details>
-    <details><summary>How do I get the guide after paying?</summary><p>Checkout runs on Payhip. The PDF is emailed to you automatically right after payment.</p></details>
-    <details><summary>How do I contact you?</summary><p>Email <a href="mailto:hana02seoul@gmail.com">hana02seoul@gmail.com</a>.</p></details>
-  </section>
-
-  <section class="sec">
-    <div class="done">
-      <div>
-        <h2>Rather have it done for you?</h2>
-        <p>I also build AI characters to order, made the same way as Hana. Packages start at $79.</p>
-      </div>
-      <a class="btn btn-line" href="services.html">See the packages</a>
-    </div>
-  </section>
-
-  <footer class="band">
-    <div>
-      <p><b>Make Your Own Hana</b></p>
-      <p>Hana is an AI character, not a real person.</p>
-    </div>
-    <div>
-      <p>Tools: <a href="https://higgsfield.ai?fpr=alittleai">higgsfield.ai</a>. This is my affiliate link, I earn a small commission at no extra cost to you.</p>
-      <p>Checkout is handled by Payhip.</p>
-    </div>
-  </footer>
-
-</div>
-<div class="stick"><span>The Hana Blueprint · $19</span><a href="https://payhip.com/b/Blaw1">Get it</a></div>
-<script src="site.js?v=4"></script>
+  <div class="bg"></div>
+  <main class="card">
+    <img class="avatar" src="assets/hana-avatar.jpg" alt="Hana">
+    <h1>Hana 하나 🤍</h1>
+    <p class="handle">162cm · soft mornings, late nights</p>
+    <p class="bio">the pics I can't post on IG live here 🙈<br>come say hi</p>
+    <a class="btn primary" href="https://www.fanvue.com/hana02seoul/fv-1" rel="noopener">see more of me 🤍</a>
+    <a class="btn secondary" href="https://www.instagram.com/hana02seoul/" rel="noopener">my main IG</a>
+    <p class="note">18+ only. AI creator.</p>
+  </main>
 </body>
 </html>
