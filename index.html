@@ -40,6 +40,9 @@
   .tile.locked b{font-size:22px;margin-bottom:6px}
   .tile.locked i{font-style:normal;margin-top:10px;padding:6px 12px;border-radius:999px;background:#ff3d7f;color:#fff;font-size:12px;box-shadow:0 4px 14px rgba(255,61,127,.45)}
   .tile:not(.locked)::after{content:'›';position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:#ff3d7f;color:#fff;font-size:18px;line-height:24px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  .how{margin:-2px auto 22px;max-width:320px;font-size:13px;line-height:1.55;opacity:.9}
+  .stuck{display:none;margin:0 0 22px;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.4);font-size:13px;line-height:1.55;text-align:left}
+  .stuck button{display:block;width:100%;margin-top:10px;padding:11px;border:0;border-radius:999px;background:#fff;color:#e0245e;font-family:inherit;font-size:14px;font-weight:600}
   .note{font-size:12px;opacity:.6;margin-top:18px;line-height:1.5}
 </style>
 </head>
@@ -51,6 +54,10 @@
     <p class="handle">162cm · soft mornings, late nights</p>
     <p class="bio">soft mornings, late nights 🤍<br>come say hi</p>
     <a class="btn primary" href="https://www.fanvue.com/hana02seoul/fv-1" rel="noopener">talk to me 💌</a>
+    <p class="how">it opens my fans page. first time? make a free account there with your email, then come find me 🤍</p>
+    <div class="stuck" id="stuck">not opening, or google sign in won't work? tap ••• and choose "open in browser", or copy my link and paste it in safari or chrome
+      <button type="button" id="copy">copy my link</button>
+    </div>
     <section class="peek">
       <h2>a little peek 🙈</h2>
       <p class="sub">40+ pics &amp; videos on my page so far</p>
@@ -68,5 +75,14 @@
     <a class="btn secondary" href="https://x.com/Hana02seoul" rel="noopener">sample videos 🎥</a>
     <a class="btn secondary alt" href="https://www.instagram.com/hana02seoul/" rel="noopener">my main IG</a>
   </main>
+  <script>
+    if (/Instagram|Barcelona|Twitter|FBAN|FBAV|; wv\)/.test(navigator.userAgent)) document.getElementById('stuck').style.display = 'block';
+    document.getElementById('copy').onclick = function () {
+      var b = this, u = 'https://hanasecretroom.github.io/';
+      function ok() { b.textContent = 'copied 🤍'; }
+      function no() { b.textContent = 'hanasecretroom.github.io'; }
+      if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, no); else no();
+    };
+  </script>
 </body>
 </html>
